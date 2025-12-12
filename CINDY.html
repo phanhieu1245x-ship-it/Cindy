@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinderella Inspect</title>
+
+  <!-- GOOGLE FONT ĐẸP CHO TIÊU ĐỀ -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Poppins, sans-serif; overflow-x: hidden; }
+
+    /* ---------------- LOADING SCREEN ---------------- */
+    #loader {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #111; /* nền tối để thanh trắng nổi bật */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9999;
+  transition: opacity 0.8s ease;
+}
+
+.loader-bar {
+  width: 0%;
+  height: 6px;
+  background: #ffffff; /* thanh tiến trình trắng */
+  transition: width 0.3s ease;
+  border-radius: 10px;
+}
+
+#loader-text {
+  color: #ffffff; /* chữ trắng */
+  margin-top: 15px;
+  font-size: 18px;
+  letter-spacing: 1px;
+
+    }
+
+    /* ------------- PARALLAX SECTION ------------- */
+    .parallax {
+      position: relative;
+      height: 100vh;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-shadow: 0 0 20px black;
+      font-size: 150px;                 /* 👈 NHỎ LẠI NHƯ YÊU CẦU */
+      font-weight: 900;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    /* ------------- CONTENT SECTION ------------- */
+    section {
+      padding: 120px 70px;
+      background: #fafafa;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+      max-width: 850px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: 0.8s ease;
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 25px;
+    }
+
+    /* ---------------- TIÊU ĐỀ SECTION ---------------- */
+    section h2 {
+      font-size: 48px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+  </style>
+</head>
+<body>
+  <!-- MUSIC PLAYER BAR -->
+<div id="music-bar" style="position:fixed; bottom:25px; right:25px; width:260px; height:70px; background:rgba(25,25,40,0.85); backdrop-filter:blur(12px); border-radius:18px; padding:15px; display:flex; flex-direction:column; justify-content:center; gap:10px; box-shadow:0 0 15px rgba(0,0,0,0.5); z-index:9999;">
+<div style="display:flex; align-items:center; gap:12px;">
+<button id="play-btn" style="width:32px; height:32px; border:none; border-radius:50%; background:#4cf5ff; display:flex; justify-content:center; align-items:center; cursor:pointer; font-size:14px; box-shadow:0 0 10px rgba(76,245,255,0.6);">▶</button>
+<span style="color:white; font-size:13px; letter-spacing:1px;">Music</span>
+</div>
+<input type="range" id="music-progress" value="0" style="width:100%; height:6px; border-radius:5px; appearance:none; background:#666;">
+<audio id="bgm" src="file:///E:/New%20folder/ytmp3free.cc_in-the-mirror-youtubemp3free.org.mp3"></audio>
+</div>
+
+
+<script>
+const audio = document.getElementById('bgm');
+const playBtn = document.getElementById('play-btn');
+const progress = document.getElementById('music-progress');
+
+
+playBtn.addEventListener('click', () => {
+if (audio.paused) { audio.play(); playBtn.textContent = '⏸'; }
+else { audio.pause(); playBtn.textContent = '▶'; }
+});
+
+
+audio.addEventListener('timeupdate', () => {
+progress.value = (audio.currentTime / audio.duration) * 100;
+});
+
+
+progress.addEventListener('input', () => {
+audio.currentTime = (progress.value / 100) * audio.duration;
+});
+</script>
+
+
+  <!-- ================= LOADING SCREEN ================= -->
+  <div id="loader">
+    <div class="loader-bar" id="loader-bar"></div>
+    <div id="loader-text">Loading 0%</div>
+  </div>
+
+  <!-- ================= PARALLAX 1 ================= -->
+  <div class="parallax" style="background-image: url('file:///E:/New%20folder/124692277_p0.jpg');">
+    CINDERELLA
+  </div>
+
+  <!-- ================= CONTENT ================= -->
+  <section>
+  <div class="card" 
+       style="display:flex; gap:40px; align-items:center;
+              width:98%; max-width:3000px; margin:auto;
+              padding:70px; background:white; border-radius:24px;
+              box-shadow:0 12px 40px rgba(0,0,0,0.12);">
+
+    <video src="file:///E:/New%20folder/goddess-of-victory-nikke-cinderella-motion-demonstration-1080-publer.io.mp4" 
+           autoplay muted loop playsinline
+           style="width:80%; border-radius:16px;">
+    </video>
+
+    <div style="width:40%;">
+      <h2>INTRO</h2>
+      <p>Cinderella là một trong những Model Grimms đời 2 được chế tạo để làm người kế vị cho Biệt Đội Goddess. Mặc dù sở hữu công nghệ có sức mạnh vượt bậc Biệt Đội Goddess, cô lại không được cử tham gia chiến đấu vì đã bị biến đổi. Giờ đây sau khi đã phục hồi, cô ấy đang một mình mình cố gắng vượt qua khỏi cái mác là kẻ thù của nhân loại.</p>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- ================= PARALLAX 2 ================= -->
+  <div class="parallax" style="background-image: url('file:///E:/New%20folder/119945543_p0.jpg');">
+   SKILL SET 
+  </div>
+
+  <!-- ================= CONTENT ================= -->
+  <section>
+    <div class="card" style="max-width:5000px; margin:auto;">
+  <img src="file:///E:/New%20folder/503487482_3971791693091959_8498513708148472415_n.jpg" 
+       style="width:100%; height:auto; border-radius:12px;">
+  <p>
+    ◼ Khi vào Burst Giai Đoạn 3. Áp dụng lên bản thân.
+
+[ATK ▲ dựa trên 2.71% HP Tối Đa cuối của người kích hoạt] [10s]
+
+
+◼ Khi bắn bằng Đạn Sạc Đầy. Áp dụng lên bản thân.
+
+[Tốc Độ Sạc Đạn ▲ 100%] [Xóa hiệu ứng khi nạp đạn tới mức tối đa]
+
+
+◼ Khi bắn trúng bằng Đạn Sạc Đầy. Áp dụng lên mục tiêu.
+
+[Gây Sát Thương Thêm bằng 136.6% ATK cuối]
+
+Skill 2 ▸ Gương Không Tì Vết
+
+Nội tại
+
+
+◼ Khi vào trận đấu. Áp dụng lên bản thân.
+
+[Decoy: Tạo hư ảnh với 96% HP Tối Đa cuối của người kích hoạt] [Liên Tục]
+
+
+◼ Khi vào Burst Giai Đoạn 3. Áp dụng lên bản thân.
+
+[Decoy: Tạo hư ảnh với 96% HP Tối Đa cuối của người kích hoạt] [Liên Tục]
+
+
+◼ Khi đang có Decoy. Áp dụng lên bản thân mỗi 3s.
+
+[Sắc Đẹp: HP Tối Đa ▲ 1.6%] [Cộng dồn 12 lần] [Liên Tục]
+
+Skill Burst ▸ Glass Slippers Full Contact
+
+Kích hoạt
+
+Thời gian hồi 40.0s
+
+Burst III→Full Burst
+
+
+◼ Áp dụng lên các kẻ địch ngẫu nhiên.
+
+[Gây sát thương bằng 1365.92% ATK cuối] [Tấn công theo trình tự 10 lần]
+
+◼ Khi bản thân đang ở trong trạng thái Sắc Đẹp. Áp dụng lên cùng kẻ địch đó.
+
+[Gây Sát Thương Thêm bằng 28.9% ATK cuối] [Sao chép số điểm cộng của Sắc Đẹp]</p>
+</div>
+  </section>
+  
+
+  <!-- ================= TRANG PHỤC SECTION ================= -->
+  <section>
+    <h2>Outfits</h2>
+
+    <div style="display:flex; gap:25px; justify-content:center; flex-wrap:wrap;">
+      <div style="width:30; min-width:50px; text-align:center;">
+        <video src="file:///E:/New%20folder/goddess-of-victory-nikke-cinderella-dynamic-profile-1080-publer.io.mp4" autoplay muted loop playsinline style="width:100%; border-radius:12px;"></video>
+      </div>
+
+      <div style="width:30; min-width:50px; text-align:center;">
+        <video src="file:///E:/New%20folder/goddess-of-victory-nikke-cinderella-costume-introduction-1080-publer.io.mp4" autoplay muted loop playsinline style="width:100%; border-radius:12px;"></video>
+      </div>
+
+      <div style="width:30; min-width:50px; text-align:center;">
+        <video src="file:///E:/New%20folder/goddess-of-victory-nikke-costume-introduction-cinderella-glass-princess-1080-publer.io.mp4" autoplay muted loop playsinline style="width:100%; border-radius:12px;"></video>
+      </div>
+    </div>
+  </section>
+
+
+  <script>
+    /* ---------------- SMOOTH LOADING ---------------- */
+    let load = 0;
+    const loader = document.getElementById("loader");
+    const loaderBar = document.getElementById("loader-bar");
+    const loaderText = document.getElementById("loader-text");
+
+    const loadingInterval = setInterval(() => {
+      load += Math.random() * 10;
+      if (load >= 100) {
+        load = 100;
+        clearInterval(loadingInterval);
+        setTimeout(() => {
+          loader.style.opacity = 0;
+          setTimeout(() => loader.style.display = "none", 800);
+        }, 300);
+      }
+      loaderBar.style.width = load + "%";
+      loaderText.textContent = "Loading " + Math.floor(load) + "%";
+    }, 200);
+
+    /* ---------------- REVEAL ON SCROLL ---------------- */
+    const cards = document.querySelectorAll('.card');
+
+    const reveal = () => {
+      const trigger = window.innerHeight * 0.85;
+      cards.forEach(card => {
+        const rect = card.getBoundingClientRect().top;
+        if (rect < trigger) card.classList.add('show');
+      });
+    };
+
+    window.addEventListener('scroll', reveal);
+    reveal();
+  </script>
+<!-- ================= CONTACT SECTION ================= -->
+<section style="background:#111; color:white; padding:80px 20px; text-align:center;">
+ 
+  <p style="font-size:18px; margin-bottom:15px; color:white;">
+    Email: phanhieu1245x@gmail.com 
+  </p>
+  
+  <p style="font-size:18px; margin-bottom:15px; color:white;">
+    Phone: +84 977 130 576 
+  </p>
+  
+  <p style="font-size:18px; margin-bottom:15px; color:white;">
+    Website: file:///E:/New%20folder/CINDY.html 
+  </p>
+
+  <p style="margin-top:30px; font-size:14px; color:#aaa;">
+    © 2025 Cinderella Inspect. All rights reserved.
+  </p>
+</section>
+
+</body>
+</html>
